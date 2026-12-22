@@ -1,4 +1,5 @@
 import { BotanicalCorner } from './BotanicalCorner';
+import { BODY, DISPLAY, MONO } from '../../../constants';
 
 export function QuoteSection() {
   return (
@@ -37,17 +38,42 @@ export function QuoteSection() {
           <div className="h-px w-16 bg-primary opacity-30" />
         </div>
 
-        <blockquote>
-          <p className="text-4xl md:text-[3.5rem] leading-tight text-foreground mb-10" style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic', lineHeight: 1.25 }}>
-            "If it's beyond<br />your calculations,<br />let the wind decide."
+        <h1 className="text-4xl md:text-[3.5rem] text-foreground mb-6" style={{ fontFamily: DISPLAY, lineHeight: 1.2 }}>
+          Project Manager with a software development background.
+        </h1>
+
+        <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto mb-10" style={{ fontFamily: BODY }}>
+          I keep your developers on track, your costs visible, and your project moving.
+        </p>
+
+        <button
+          onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+          className="inline-flex items-center gap-2 transition-all duration-300 hover:opacity-90 active:scale-95"
+          style={{
+            padding: '12px 28px',
+            background: '#c4725a',
+            border: 'none',
+            borderRadius: '9999px',
+            fontFamily: BODY,
+            fontSize: '15px',
+            fontWeight: 600,
+            color: '#f7f3ec',
+            letterSpacing: '0.01em',
+          }}
+        >
+          Message me about your project
+        </button>
+
+        <blockquote className="mt-14">
+          <p className="text-lg md:text-xl text-muted-foreground mb-2" style={{ fontFamily: DISPLAY, fontStyle: 'italic', lineHeight: 1.4 }}>
+            "If it's beyond your calculations, let the wind decide."
           </p>
+          <footer className="text-xs tracking-widest uppercase text-muted-foreground" style={{ fontFamily: MONO }}>
+            — On uncertainty &amp; growth
+          </footer>
         </blockquote>
 
-        <div className="text-xs tracking-widest uppercase text-muted-foreground" style={{ fontFamily: "'DM Mono', monospace" }}>
-          — On uncertainty, growth &amp; code
-        </div>
-
-        <div className="mt-20 flex flex-col items-center gap-2 text-muted-foreground opacity-50">
+        <div className="mt-16 flex flex-col items-center gap-2 text-muted-foreground opacity-50">
           <span className="text-xs tracking-wider uppercase" style={{ fontFamily: "'DM Mono', monospace" }}>Scroll</span>
           <div className="w-px h-10" style={{ background: 'linear-gradient(to bottom, #6b6245, transparent)' }} />
         </div>

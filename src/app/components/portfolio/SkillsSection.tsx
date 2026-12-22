@@ -1,15 +1,59 @@
-import { skillRow1, skillRow2, MONO } from '../../../constants';
+import { pmSkills, pmToolsNote, toolSkills, aiSkills, devSkills, MONO } from '../../../constants';
 import { Pot } from './Pot';
+
+type SkillGroup = {
+  label: string;
+  names: string[];
+  note?: string;
+};
+
+type ShelfProps = {
+  groups: SkillGroup[];
+  first?: boolean;
+};
+
+function Shelf({ groups, first = false }: ShelfProps) {
+  const shelfHasNote = groups.some((g) => g.note);
+
+  return (
+    <>
+      <div className={`${first ? 'pt-11' : 'pt-9'} px-12 md:px-16 flex flex-wrap justify-center items-start gap-x-10 gap-y-8`}>
+        {groups.map(({ label, names, note }) => (
+          <div key={label}>
+            <p className={`text-center text-xs tracking-widest uppercase text-muted-foreground ${note ? 'mb-1.5' : shelfHasNote ? 'mb-5 md:mb-1.5' : 'mb-5'}`} style={{ fontFamily: MONO }}>
+              {label}
+            </p>
+            {note ? (
+              <p className="text-center text-muted-foreground mb-5 md:whitespace-nowrap" style={{ fontFamily: MONO, fontSize: 11, lineHeight: 1.5 }}>
+                {note}
+              </p>
+            ) : shelfHasNote && (
+              <p aria-hidden="true" className="hidden md:block mb-5" style={{ fontSize: 11, lineHeight: 1.5 }}>&nbsp;</p>
+            )}
+            <div className="flex justify-center gap-3 md:gap-5 flex-wrap">
+              {names.map((name) => <Pot key={name} name={name} />)}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ margin: '10px 20px 0', height: 15, background: 'linear-gradient(180deg, #d4a848 0%, #b88828 40%, #9a7020 70%, #8b6220 100%)', borderRadius: '4px 4px 3px 3px', boxShadow: '0 5px 14px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.22)' }}>
+        <div style={{ height: '100%', backgroundImage: 'repeating-linear-gradient(90deg, transparent 0px, transparent 18px, rgba(0,0,0,0.05) 18px, rgba(0,0,0,0.05) 19px)', borderRadius: '4px 4px 3px 3px' }} />
+      </div>
+      <div style={{ margin: '0 24px', height: 8, background: 'linear-gradient(to bottom, rgba(0,0,0,0.14), transparent)' }} />
+    </>
+  );
+}
 
 export function SkillsSection() {
   return (
     <section id="skills" className="py-28">
-      <div className="max-w-5xl mx-auto px-8">
+      <div className="max-w-5xl mx-auto px-4 md:px-8">
         <div className="text-center mb-14">
           <p className="text-xs tracking-widest uppercase text-accent mb-3" style={{ fontFamily: MONO }}>The Toolshed</p>
           <h2 className="text-4xl md:text-5xl text-foreground" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Tools of the Trade</h2>
           <p className="text-muted-foreground mt-3 max-w-sm mx-auto text-sm">
-            The technologies I cultivate daily.
+            How I run projects, and the technologies I build with.
           </p>
         </div>
 
@@ -33,27 +77,19 @@ export function SkillsSection() {
             ))}
           </svg>
 
-          <div style={{ padding: '44px 64px 0' }}>
-            <div className="flex justify-center gap-5 flex-wrap">
-              {skillRow1.map((name) => <Pot key={name} name={name} />)}
-            </div>
-          </div>
-
-          <div style={{ margin: '10px 20px 0', height: 15, background: 'linear-gradient(180deg, #d4a848 0%, #b88828 40%, #9a7020 70%, #8b6220 100%)', borderRadius: '4px 4px 3px 3px', boxShadow: '0 5px 14px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.22)' }}>
-            <div style={{ height: '100%', backgroundImage: 'repeating-linear-gradient(90deg, transparent 0px, transparent 18px, rgba(0,0,0,0.05) 18px, rgba(0,0,0,0.05) 19px)', borderRadius: '4px 4px 3px 3px' }} />
-          </div>
-          <div style={{ margin: '0 24px', height: 8, background: 'linear-gradient(to bottom, rgba(0,0,0,0.14), transparent)' }} />
-
-          <div style={{ padding: '36px 64px 0' }}>
-            <div className="flex justify-center gap-5 flex-wrap">
-              {skillRow2.map((name) => <Pot key={name} name={name} />)}
-            </div>
-          </div>
-
-          <div style={{ margin: '10px 20px 0', height: 15, background: 'linear-gradient(180deg, #d4a848 0%, #b88828 40%, #9a7020 70%, #8b6220 100%)', borderRadius: '4px 4px 3px 3px', boxShadow: '0 5px 14px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.22)' }}>
-            <div style={{ height: '100%', backgroundImage: 'repeating-linear-gradient(90deg, transparent 0px, transparent 18px, rgba(0,0,0,0.05) 18px, rgba(0,0,0,0.05) 19px)', borderRadius: '4px 4px 3px 3px' }} />
-          </div>
-          <div style={{ margin: '0 24px', height: 8, background: 'linear-gradient(to bottom, rgba(0,0,0,0.14), transparent)' }} />
+          <Shelf
+            first
+            groups={[
+              { label: 'Project Management', names: pmSkills, note: pmToolsNote },
+              { label: 'Tools', names: toolSkills },
+            ]}
+          />
+          <Shelf
+            groups={[
+              { label: 'AI', names: aiSkills },
+              { label: 'Development', names: devSkills },
+            ]}
+          />
 
           <div style={{ padding: '16px 64px 0', display: 'flex', justifyContent: 'space-around' }}>
             {[...Array(16)].map((_, i) => (

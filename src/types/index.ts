@@ -5,10 +5,19 @@ export type Project = {
   github?: string;
   figma?: string;
   apk?: string;
+  pdf?: string;
   flowerColor: string;
   petalColor: string;
   centerColor: string;
   stemColor: string;
+};
+
+export type CaseStudy = {
+  title: string;
+  role: string;
+  challenge: string;
+  whatIDid: string;
+  outcome: string;
 };
 
 export type ButterflyConfig = {

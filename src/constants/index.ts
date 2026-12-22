@@ -18,8 +18,7 @@ import agap7 from '../app/assets/projects/agap7.png';
 import bj1 from '../app/assets/projects/bj1.png';
 import bj2 from '../app/assets/projects/bj2.png';
 import bj3 from '../app/assets/projects/bj3.png';
-import lutaw1 from '../app/assets/projects/lutaw1.jpg';
-import lutaw2 from '../app/assets/projects/lutaw2.png';
+import type { CaseStudy } from '../types';
 
 
 
@@ -78,9 +77,18 @@ export const projects = [
     stemColor: '#4a6741',
   },
   {
-    name: 'Lutaw',
-    desc: 'Arduino-based disaster assistance life jacket with GPS and GSM integration using C++ for real-time tracking and emergency alerts.\n DOST TAPI CLUSTERICE Finalist 2024',
-    tech: ['C++', 'Arduino', 'GPS & SMS'],
+    name: 'First Aid Chatbot',
+    desc: 'A chatbot that gives step-by-step first aid guidance, using retrieval-augmented generation to base its answers on reference material.',
+    tech: ['Llama', 'RAG', 'NLP'],
+    flowerColor: '#9a68c8',
+    petalColor: '#d4b0f0',
+    centerColor: '#4a2478',
+    stemColor: '#4a6741',
+  },
+  {
+    name: 'Satellite Image Classification',
+    desc: 'Evaluates how a model trained on EuroSAT images performs on Philippine satellite tiles.',
+    tech: ['Image Processing', 'EuroSAT'],
     flowerColor: '#c87840',
     petalColor: '#e8b07a',
     centerColor: '#6a3410',
@@ -88,32 +96,36 @@ export const projects = [
   },
 ];
 
-export const skillRow1 = ['JavaScript', 'TypeScript', 'C/C++', 'C#', 'Python', 'HTML', 'CSS'];
-export const skillRow2 = ['React.js', 'React Native', 'Flutter', '.NET', 'Git', 'GitHub'];
+export const caseStudies: CaseStudy[] = [
+  {
+    title: 'SaaS Platform (confidential)',
+    role: 'Project Manager for 4–5 developers and 3–5 QA testers',
+    challenge: "Turn the CTO's requirements into working features while keeping API costs visible.",
+    whatIDid: 'Managed sprints, tasks, and progress tracking in Jira, created an API cost breakdown tool, defined how key features and error handling should work, and reported on progress using Monte Carlo simulation.',
+    outcome: 'Developers and QA work from the same clear requirements, and API spending is tracked in one place.',
+  },
+];
+
+export const pmSkills = ['Jira', 'Requirements', 'Cost Monitoring', 'QA Coordination', 'Reporting'];
+export const pmToolsNote = 'Adaptable to ClickUp, Monday.com, and similar tools';
+export const toolSkills = ['Google Workspace', 'Figma', 'GitHub'];
+export const aiSkills = ['Claude', 'Llama', 'RAG'];
+export const devSkills = ['React', 'React Native', 'TypeScript', 'Python', 'PostgreSQL'];
 
 export const COMFEE_SCREENS = [comfee1, comfee2, comfee3, comfee4, comfee5];
 
 export const AGAP_SCREENS = [agap1, agap2, agap3, agap4, agap5, agap6, agap7];
-
-export const LUTAW_SCREENS = [  lutaw1, lutaw2];
 
 export const TARA_SCREENS = [tara1, tara2, tara3, tara4, tara5];
 
 export const BLACKJACK_MAFIA_SCREENS = [bj1, bj2, bj3, '/videos/bj_mafia.mp4'];
 
 export const FLOWER_COLORS: Record<string, { petal: string; center: string }> = {
-  'JavaScript':   { petal: '#f7df4a', center: '#c4a010' },
-  'TypeScript':   { petal: '#78b0f8', center: '#2858c8' },
-  'C/C++':        { petal: '#90c8f8', center: '#3880c0' },
-  'Python':       { petal: '#f8d470', center: '#d0a010' },
-  'HTML':         { petal: '#f89858', center: '#c05820' },
-  'CSS':          { petal: '#5898e8', center: '#1858b8' },
-  'React.js':     { petal: '#70e8f8', center: '#10b0d0' },
+  'React':        { petal: '#70e8f8', center: '#10b0d0' },
   'React Native': { petal: '#a0d8f8', center: '#2888c0' },
-  'Flutter':      { petal: '#70d0f8', center: '#1888c0' },
-  'Git':          { petal: '#f87860', center: '#c03818' },
+  'TypeScript':   { petal: '#78b0f8', center: '#2858c8' },
+  'Python':       { petal: '#f8d470', center: '#d0a010' },
   'GitHub':       { petal: '#c0a0e8', center: '#6838c0' },
-  // 'Figma' removed from skill colors
 };
 
 export const PETAL_ANGLES = [0, 60, 120, 180, 240, 300];

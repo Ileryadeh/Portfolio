@@ -66,13 +66,13 @@ export function AboutSection() {
           <div>
             <p className="text-xs tracking-widest uppercase text-accent mb-2" style={{ fontFamily: MONO }}>Hello, I'm</p>
             <h2 className="text-4xl md:text-5xl text-foreground" style={{ fontFamily: DISPLAY }}>Illyria Dy</h2>
-            <p className="text-base text-primary font-medium mt-1.5"> Developer &amp; UI Designer</p>
+            <p className="text-base text-primary font-medium mt-1.5">Project Manager &amp; Developer</p>
           </div>
           <p className="text-muted-foreground leading-relaxed">
-            Computer Science student with hands-on experience building responsive web and mobile applications using React, React Native, JavaScript, and Python. I specialize in frontend development and API integration, focusing on creating clean, functional interfaces with practical system logic behind them. 
-          </p>          
+            I manage a team of 4–5 developers and 3–5 QA testers on a SaaS platform, turning requirements into clear, buildable work and keeping costs visible.
+          </p>
           <p className="text-muted-foreground leading-relaxed">
-            I’ve worked on projects involving real-time data handling and structured backend integration, with a strong emphasis on usability and performance.
+            As a Computer Science student who builds web and mobile apps in React, React Native and Python, I understand the work my team does.
           </p>
           <div className="pt-1 flex items-center gap-3 flex-wrap">
             <button
@@ -176,35 +176,6 @@ export function AboutSection() {
                 </button>
               </div>
 
-            <div style={{ marginTop: 10, display: 'flex', justifyContent: 'left' }}>
-              <a
-                href="/cv/illyria-dy-portfolio.pdf"
-                download="Illyria_Dy_Portfolio.pdf"
-                style={{
-                  fontFamily: BODY,
-                  fontSize: 13,
-                  fontWeight: 600,
-                  padding: '10px 24px',
-                  borderRadius: 10,
-                  background: 'transparent',
-                  color: '#4a6741',
-                  border: '1.5px solid rgba(74,103,65,0.4)',
-                  cursor: 'pointer',
-                  transition: 'background 0.2s, border-color 0.2s',
-                  letterSpacing: '0.02em',
-                  textDecoration: 'none',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 7,
-                }}
-              >
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-                  <path d="M8 2 L8 11 M4 8 L8 12 L12 8" stroke="#4a6741" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M2 13 L14 13" stroke="#4a6741" strokeWidth="1.8" strokeLinecap="round"/>
-                </svg>
-                Download Portfolio PDF
-              </a>
-            </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, margin: '20px 0' }}>
                   {[
                     { value: '3+', label: 'Years Coding' },
@@ -231,6 +202,7 @@ export function AboutSection() {
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                     {[
+                      { label: 'Project Management', desc: 'Running sprints and tasks in Jira, turning requirements into clear work for developers and QA, tracking costs, and reporting progress with Monte Carlo simulation.' },
                       { label: 'Frontend', desc: 'Building responsive, accessible UIs with React and React Native. I care about the details — spacing, motion, and how things feel to use.' },
                       { label: 'Integration', desc: 'Connecting frontend to real systems — REST APIs, Supabase, and structured backend logic that actually holds up.' },
                       { label: 'Design', desc: 'Interactive prototyping and component systems. I bridge the gap between how something looks and how it works.' },
@@ -265,6 +237,7 @@ export function AboutSection() {
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     {[
+                      { year: '2026 – Present', title: 'Project Manager (Intern)', sub: 'N-Compass TV' },
                       { year: '2023 – Present', title: 'BS Computer Science', sub: 'University of the Philippines Cebu' },
                       { year: '2023 - Present ', title: 'UP Computer Science Guild' }, 
                       { year: '2025', title: 'Can You HackIT - The IBPAP Challenge (Hackathon)' }, 

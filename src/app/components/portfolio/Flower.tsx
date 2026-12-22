@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
 import { AndroidMockup } from './AndroidMockup';
 import { DesktopMockup } from './DesktopMockup';
-import { ImageGallery } from './ImageGallery';
 import { Project } from '../../../types';
-import { COMFEE_SCREENS, AGAP_SCREENS, LUTAW_SCREENS, TARA_SCREENS, BLACKJACK_MAFIA_SCREENS, BODY, DISPLAY, MONO } from '../../../constants';
+import { COMFEE_SCREENS, AGAP_SCREENS, TARA_SCREENS, BLACKJACK_MAFIA_SCREENS, BODY, DISPLAY, MONO } from '../../../constants';
 
 type FlowerProps = {
   project: Project;
@@ -18,9 +17,9 @@ export function Flower({ project }: FlowerProps) {
   const isTara = project.name === 'TARA';
   const isBlackJack = project.name === 'BlackJack Mafia';
   const isAgap = project.name === 'Agap';
-  const isLutaw = project.name === 'Lutaw';
   const projectLink = project.github ?? project.figma;
   const linkLabel = project.github ? 'View on GitHub →' : 'View Prototype →';
+  const hasLinks = Boolean(projectLink || project.apk || project.pdf);
 
   useEffect(() => {
     if (open) {
@@ -119,7 +118,7 @@ export function Flower({ project }: FlowerProps) {
             top: '50%',
             left: '50%',
             zIndex: 201,
-            width: isComfee || isAgap ? 'min(720px, 95vw)' : isTara || isBlackJack || isLutaw ? 'min(660px, 95vw)' : 'min(520px, 92vw)',
+            width: isComfee || isAgap ? 'min(720px, 95vw)' : isTara || isBlackJack ? 'min(660px, 95vw)' : 'min(520px, 92vw)',
             animation: 'panelGrow 0.42s cubic-bezier(0.34,1.56,0.64,1) forwards',
           }}
         >
@@ -182,12 +181,6 @@ export function Flower({ project }: FlowerProps) {
               </div>
             )}
 
-            {isLutaw && (
-              <div style={{ marginBottom: 20 }}>
-                <ImageGallery screens={LUTAW_SCREENS} flowerColor={project.flowerColor} />
-              </div>
-            )}
-
             <div style={{ display: 'flex', gap: 28, alignItems: 'flex-start' }}>
               {(isComfee || isAgap) && (
                 <div style={{ flexShrink: 0 }}>
@@ -205,7 +198,7 @@ export function Flower({ project }: FlowerProps) {
                 <p style={{ fontFamily: BODY, fontSize: 14, color: '#6b6245', lineHeight: 1.75, marginBottom: 18,  whiteSpace: 'pre-line', }}>
                   {project.desc}
                 </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginBottom: 24 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginBottom: hasLinks ? 24 : 0 }}>
                   {project.tech.map((t) => (
                     <span
                       key={t}
@@ -224,6 +217,7 @@ export function Flower({ project }: FlowerProps) {
                     </span>
                   ))}
                 </div>
+                {hasLinks && (
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
   {projectLink && (
     <button
@@ -302,6 +296,7 @@ export function Flower({ project }: FlowerProps) {
                     </a>
                   )}
                 </div>
+                )}
               </div>
             </div>
           </div>
