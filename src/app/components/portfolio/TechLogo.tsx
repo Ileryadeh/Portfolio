@@ -23,7 +23,7 @@ export function TechLogo({ name, size = 44 }: TechLogoProps) {
           <circle cx="27" cy="33" r="2" fill="#fff" opacity="0.85" />
         </svg>
       );
-    case 'React':
+    case 'React / React Native':
       return (
         <svg width={s} height={s} viewBox="0 0 44 44" fill="none">
           <circle cx="22" cy="22" r="21" fill="#20232a" />
@@ -31,17 +31,6 @@ export function TechLogo({ name, size = 44 }: TechLogoProps) {
           <ellipse cx="22" cy="22" rx="19" ry="8" stroke="#61DAFB" strokeWidth="1.8" fill="none" transform="rotate(60 22 22)" />
           <ellipse cx="22" cy="22" rx="19" ry="8" stroke="#61DAFB" strokeWidth="1.8" fill="none" transform="rotate(120 22 22)" />
           <circle cx="22" cy="22" r="3.5" fill="#61DAFB" />
-        </svg>
-      );
-    case 'React Native':
-      return (
-        <svg width={s} height={s} viewBox="0 0 44 44" fill="none">
-          <circle cx="22" cy="22" r="21" fill="#1a1a2e" />
-          <ellipse cx="22" cy="22" rx="19" ry="8" stroke="#61DAFB" strokeWidth="1.8" fill="none" />
-          <ellipse cx="22" cy="22" rx="19" ry="8" stroke="#61DAFB" strokeWidth="1.8" fill="none" transform="rotate(60 22 22)" />
-          <ellipse cx="22" cy="22" rx="19" ry="8" stroke="#61DAFB" strokeWidth="1.8" fill="none" transform="rotate(120 22 22)" />
-          <circle cx="22" cy="22" r="3.5" fill="#61DAFB" />
-          <text x="12" y="42" fontFamily="'Arial',sans-serif" fontSize="6" fill="#61DAFB" fontWeight="bold">NATIVE</text>
         </svg>
       );
     case 'GitHub':
@@ -92,18 +81,6 @@ export function TechLogo({ name, size = 44 }: TechLogoProps) {
           ))}
         </svg>
       );
-    case 'Llama':
-      return (
-        <svg width={s} height={s} viewBox="0 0 44 44" fill="none">
-          <circle cx="22" cy="22" r="21" fill="#0668E1" />
-          <ellipse cx="17.5" cy="10.5" rx="1.8" ry="4" fill="#fff" transform="rotate(-12 17.5 10.5)" />
-          <ellipse cx="23.5" cy="10.5" rx="1.8" ry="4" fill="#fff" transform="rotate(12 23.5 10.5)" />
-          <rect x="15" y="12" width="13" height="10" rx="5" fill="#fff" />
-          <ellipse cx="27" cy="19" rx="4" ry="3.3" fill="#fff" />
-          <rect x="15" y="19" width="8" height="16" rx="3" fill="#fff" />
-          <circle cx="21" cy="16" r="1.2" fill="#0668E1" />
-        </svg>
-      );
     case 'PostgreSQL':
       return (
         <svg width={s} height={s} viewBox="0 0 44 44" fill="none">
@@ -112,54 +89,6 @@ export function TechLogo({ name, size = 44 }: TechLogoProps) {
           <circle cx="24" cy="19" r="8" fill="#fff" />
           <path d="M28 24 Q30 32 26 35" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" fill="none" />
           <circle cx="26" cy="17" r="1.2" fill="#336791" />
-        </svg>
-      );
-    case 'Requirements':
-      return (
-        <svg width={s} height={s} viewBox="0 0 44 44" fill="none">
-          <circle cx="22" cy="22" r="21" fill="#4a6741" />
-          <rect x="14" y="11" width="16" height="22" rx="2" fill="#f7f3ec" />
-          <rect x="18" y="9" width="8" height="4" rx="1.5" fill="#a8d88a" />
-          {[18, 23, 28].map((y) => (
-            <line key={y} x1="18" y1={y} x2="27" y2={y} stroke="#4a6741" strokeWidth="1.6" strokeLinecap="round" />
-          ))}
-        </svg>
-      );
-    case 'Cost Monitoring':
-      return (
-        <svg width={s} height={s} viewBox="0 0 44 44" fill="none">
-          <circle cx="22" cy="22" r="21" fill="#d4a830" />
-          <path d="M11 30 L18 23 L23 27 L33 15" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M28 15 H33 V20" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case 'QA Coordination':
-      return (
-        <svg width={s} height={s} viewBox="0 0 44 44" fill="none">
-          <circle cx="22" cy="22" r="21" fill="#5a88c8" />
-          <circle cx="22" cy="22" r="10" stroke="#fff" strokeWidth="2.2" />
-          <path d="M17 22 L21 26 L28 18" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case 'Reporting':
-      return (
-        <svg width={s} height={s} viewBox="0 0 44 44" fill="none">
-          <circle cx="22" cy="22" r="21" fill="#c4725a" />
-          <rect x="13" y="24" width="4.5" height="9" rx="1" fill="#fff" />
-          <rect x="20" y="18" width="4.5" height="15" rx="1" fill="#fff" />
-          <rect x="27" y="12" width="4.5" height="21" rx="1" fill="#fff" />
-        </svg>
-      );
-    case 'RAG':
-      return (
-        <svg width={s} height={s} viewBox="0 0 44 44" fill="none">
-          <circle cx="22" cy="22" r="21" fill="#7a4ea8" />
-          <rect x="11" y="10" width="15" height="19" rx="2" fill="#f7f3ec" />
-          {[15, 19, 23].map((y) => (
-            <line key={y} x1="14" y1={y} x2="23" y2={y} stroke="#7a4ea8" strokeWidth="1.4" strokeLinecap="round" />
-          ))}
-          <circle cx="27" cy="27" r="5" fill="#7a4ea8" stroke="#fff" strokeWidth="2.4" />
-          <path d="M30.5 30.5 L34 34" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
         </svg>
       );
     default:

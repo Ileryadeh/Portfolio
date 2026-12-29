@@ -18,7 +18,7 @@ import agap7 from '../app/assets/projects/agap7.png';
 import bj1 from '../app/assets/projects/bj1.png';
 import bj2 from '../app/assets/projects/bj2.png';
 import bj3 from '../app/assets/projects/bj3.png';
-import type { CaseStudy } from '../types';
+import type { CaseStudy, Highlight } from '../types';
 
 
 
@@ -29,6 +29,7 @@ export const MONO = "'DM Mono', monospace";
 export const navLinks = [
   { id: 'quote', label: 'Intro' },
   { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
@@ -96,21 +97,74 @@ export const projects = [
   },
 ];
 
+export const highlights: Highlight[] = [
+  {
+    title: 'I lead software teams',
+    text: 'I lead 4–5 developers and 3–5 QA testers, interview applicants for tech roles, and present progress and plans to the CEO and CTO.',
+    target: 'experience',
+  },
+  {
+    title: 'I plan with data',
+    text: 'I built a Monte Carlo simulation that assesses developer performance and predicts a tentative project timeline.',
+    target: 'experience',
+  },
+  {
+    title: 'I design and code',
+    text: "I'm also a UI/UX designer and developer, and I've been building software since 2023.",
+  },
+  {
+    title: 'I understand how AI works',
+    text: "I've studied and worked with machine learning, image processing and natural language processing, beyond using tools like Claude and ChatGPT.",
+    target: 'projects',
+  },
+];
+
+export const nCompass = {
+  name: 'N-Compass TV',
+  dates: 'June 2026 – Present',
+  roles: ['Project Manager (Intern)', 'UI/UX Designer (Intern)'],
+  intro: 'I work directly with the CTO and lead 4–5 developers and 3–5 QA testers on a SaaS platform.',
+  items: [
+    { label: 'Delivery', text: "Plan sprints, turn the CTO's requests into clear tasks in Jira, and follow them through development and QA" },
+    { label: 'Releases', text: 'Monitor the project launch and version releases' },
+    { label: 'Costs', text: 'Built a tool that breaks down third-party API spending' },
+    { label: 'Quality', text: 'Created a score breakdown that developers build from and QA tests against' },
+    { label: 'Forecasting', text: 'Built a Monte Carlo simulation to assess developer performance and predict a tentative project timeline' },
+    { label: 'Hiring', text: 'Interviewed applicants for tech roles' },
+    { label: 'Leadership updates', text: 'Present progress, costs, simulation results and future plans to the CEO and CTO' },
+    { label: 'Design', text: 'Design interfaces for selected features of the platform' },
+  ],
+};
+
 export const caseStudies: CaseStudy[] = [
   {
     title: 'SaaS Platform (confidential)',
     role: 'Project Manager for 4–5 developers and 3–5 QA testers',
     challenge: "Turn the CTO's requirements into working features while keeping API costs visible.",
-    whatIDid: 'Managed sprints, tasks, and progress tracking in Jira, created an API cost breakdown tool, defined how key features and error handling should work, and reported on progress using Monte Carlo simulation.',
-    outcome: 'Developers and QA work from the same clear requirements, and API spending is tracked in one place.',
+    whatIDid: [
+      'Planned sprints and tracked tasks and progress in Jira',
+      'Defined how key features and error handling should work',
+      'Built an API cost breakdown tool',
+      'Created a score breakdown as a shared reference for developers and QA',
+      'Built a Monte Carlo simulation to assess developer performance and predict a tentative project timeline',
+      'Monitored the launch and version releases',
+    ],
+    outcome: 'Developers and QA work from the same requirements, API spending is tracked in one place, and the CEO and CTO see progress, costs and plans in one presentation.',
   },
 ];
 
-export const pmSkills = ['Jira', 'Requirements', 'Cost Monitoring', 'QA Coordination', 'Reporting'];
-export const pmToolsNote = 'Adaptable to ClickUp, Monday.com, and similar tools';
-export const toolSkills = ['Google Workspace', 'Figma', 'GitHub'];
-export const aiSkills = ['Claude', 'Llama', 'RAG'];
-export const devSkills = ['React', 'React Native', 'TypeScript', 'Python', 'PostgreSQL'];
+export const skillShelves = [
+  {
+    label: 'Project Management & Design',
+    note: 'Sprint planning, requirements, cost monitoring, QA coordination, release monitoring. Adaptable to ClickUp, Monday.com, and similar tools.',
+    names: ['Jira', 'Google Workspace', 'Figma', 'GitHub'],
+  },
+  {
+    label: 'AI & Development',
+    note: 'Machine learning, image processing, NLP, RAG, Llama',
+    names: ['Claude', 'Python', 'React / React Native', 'TypeScript', 'PostgreSQL'],
+  },
+];
 
 export const COMFEE_SCREENS = [comfee1, comfee2, comfee3, comfee4, comfee5];
 
@@ -121,8 +175,7 @@ export const TARA_SCREENS = [tara1, tara2, tara3, tara4, tara5];
 export const BLACKJACK_MAFIA_SCREENS = [bj1, bj2, bj3, '/videos/bj_mafia.mp4'];
 
 export const FLOWER_COLORS: Record<string, { petal: string; center: string }> = {
-  'React':        { petal: '#70e8f8', center: '#10b0d0' },
-  'React Native': { petal: '#a0d8f8', center: '#2888c0' },
+  'React / React Native': { petal: '#70e8f8', center: '#10b0d0' },
   'TypeScript':   { petal: '#78b0f8', center: '#2858c8' },
   'Python':       { petal: '#f8d470', center: '#d0a010' },
   'GitHub':       { petal: '#c0a0e8', center: '#6838c0' },
@@ -131,9 +184,9 @@ export const FLOWER_COLORS: Record<string, { petal: string; center: string }> = 
 export const PETAL_ANGLES = [0, 60, 120, 180, 240, 300];
 
 export const VINE_H = 260;
-export const VINE_SECTION_Y = [10, 72, 134, 196, 258];
+export const VINE_SECTION_Y = [10, 60, 109, 159, 208, 258];
 export const VINE_PATH_LEN = 290;
-export const VINE_PATH = `M22 10 Q19 38 22 72 Q25 100 22 134 Q19 162 22 196 Q25 224 22 258`;
+export const VINE_PATH = `M22 10 Q19 35 22 60 Q25 85 22 109 Q19 134 22 159 Q25 184 22 208 Q19 233 22 258`;
 
 export const BUTTERFLIES = [
   { id: 0, startX: 12,  startY: 22,  color1: '#f5a0c8', color2: '#e060a0', scale: 0.85, duration: 18, delay: 0,    driftX: 14,  driftY: -12 },

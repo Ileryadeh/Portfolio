@@ -10,17 +10,6 @@ export function AboutSection() {
   return (
     <section id="about" className="min-h-screen flex items-center py-28">
       <div className="max-w-5xl mx-auto px-8 flex flex-col md:flex-row items-center gap-14">
-          <div className="absolute inset-0 rounded-2xl border-2 border-border bg-card" />
-          {[
-            'absolute -top-3 -left-3',
-            'absolute -top-3 -right-3 scale-x-[-1]',
-            'absolute -bottom-3 -left-3 scale-y-[-1]',
-            'absolute -bottom-3 -right-3 scale-x-[-1] scale-y-[-1]',
-          ].map((cls, i) => (
-            <svg key={i} className={cls} width="30" height="30" viewBox="0 0 36 36" fill="none">
-              <path d="M0 36 Q10 18 36 0 Q26 14 13 22 Q4 28 0 36Z" fill="#4a6741" opacity="0.45" />
-            </svg>
-          ))}
           <div className="relative w-56 h-64 flex-shrink-0 mx-auto"
            onMouseEnter={() => setPhotoHovered(true)}
            onMouseLeave={() => setPhotoHovered(false)}
@@ -69,10 +58,10 @@ export function AboutSection() {
             <p className="text-base text-primary font-medium mt-1.5">Project Manager &amp; Developer</p>
           </div>
           <p className="text-muted-foreground leading-relaxed">
-            I manage a team of 4–5 developers and 3–5 QA testers on a SaaS platform, turning requirements into clear, buildable work and keeping costs visible.
+            I'm a project manager with a background in UI/UX design and software development. At <span className="whitespace-nowrap">N-Compass TV</span>, I work directly with the CTO, plan sprints, monitor releases, and present progress, costs and future plans to the CEO and CTO.
           </p>
           <p className="text-muted-foreground leading-relaxed">
-            As a Computer Science student who builds web and mobile apps in React, React Native and Python, I understand the work my team does.
+            I study Computer Science and have been building software since 2023. My AI background goes beyond using assistants like Claude and ChatGPT. I've studied and worked with machine learning, image processing and natural language processing, so I understand the theory behind the tools. I also lead projects at school.
           </p>
           <div className="pt-1 flex items-center gap-3 flex-wrap">
             <button
@@ -178,8 +167,8 @@ export function AboutSection() {
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, margin: '20px 0' }}>
                   {[
-                    { value: '3+', label: 'Years Coding' },
-                    { value: '5+', label: 'Projects Built' },
+                    { value: '4+', label: 'Years Coding' },
+                    { value: '10+', label: 'Projects Built' },
                     { value: 'Open', label: 'To Opportunities' },
                     { value: '2027', label: 'Expected Grad' },
                   ].map(({ value, label }) => (
@@ -237,16 +226,16 @@ export function AboutSection() {
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     {[
-                      { year: '2026 – Present', title: 'Project Manager (Intern)', sub: 'N-Compass TV' },
+                      { year: 'June 2026 – Present', title: 'Project Manager (Intern) and UI/UX Designer (Intern)', sub: 'N-Compass TV' },
                       { year: '2023 – Present', title: 'BS Computer Science', sub: 'University of the Philippines Cebu' },
-                      { year: '2023 - Present ', title: 'UP Computer Science Guild' }, 
+                      { year: '2023 – Present', title: 'UP Computer Science Guild' },
                       { year: '2025', title: 'Can You HackIT - The IBPAP Challenge (Hackathon)' }, 
                       { year: '2025 & 2026', title: 'Overall Head of Komsai Week ByteBlitz Programming Competition' }, 
                       { year: '2024', title: 'Technology Application and Promotion Institute CLUSTERICE Finalist ' }, 
                       { year: '2021 – 2023', title: 'Science, Technology, Engineering, and Mathematics (STEM)', sub: 'Science and Technology Education Center (STEC)' },
                     ].map(({ year, title, sub }) => (
                       <div key={title} style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-                        <div style={{ fontFamily: MONO, fontSize: 10, color: '#8aaa7c', flexShrink: 0, paddingTop: 2, minWidth: 80 }}>{year}</div>
+                        <div style={{ fontFamily: MONO, fontSize: 10, color: '#8aaa7c', flexShrink: 0, paddingTop: 3, width: 118, whiteSpace: 'nowrap' }}>{year}</div>
                         <div>
                           <div style={{ fontFamily: BODY, fontSize: 13, fontWeight: 600, color: '#2a3320' }}>{title}</div>
                           <div style={{ fontFamily: MONO, fontSize: 11, color: '#8aaa7c' }}>{sub}</div>

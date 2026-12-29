@@ -9,7 +9,7 @@ export function Pot({ name }: PotProps) {
   const fc = FLOWER_COLORS[name] ?? { petal: '#b8d888', center: '#5a9040' };
 
   return (
-    <div className="flex flex-col items-center group cursor-default">
+    <div className="flex flex-col items-center group cursor-default" style={{ width: 76 }}>
       <div
         className="relative group-hover:-translate-y-2"
         style={{ width: 66, height: 132, transition: 'transform 0.35s ease' }}
@@ -50,7 +50,7 @@ export function Pot({ name }: PotProps) {
           <TechLogo name={name} size={30} />
         </div>
       </div>
-      <span style={{ fontFamily: MONO, fontSize: 10, color: '#6b6245', textAlign: 'center', maxWidth: 66, marginTop: 6, lineHeight: 1.3 }}>
+      <span style={{ fontFamily: MONO, fontSize: 10, color: '#6b6245', textAlign: 'center', maxWidth: 76, marginTop: 6, lineHeight: 1.3 }}>
         {name}
       </span>
     </div>

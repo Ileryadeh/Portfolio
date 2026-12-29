@@ -16,8 +16,14 @@ export type CaseStudy = {
   title: string;
   role: string;
   challenge: string;
-  whatIDid: string;
+  whatIDid: string[];
   outcome: string;
+};
+
+export type Highlight = {
+  title: string;
+  text: string;
+  target?: string;
 };
 
 export type ButterflyConfig = {

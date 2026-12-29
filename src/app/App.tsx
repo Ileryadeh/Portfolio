@@ -9,6 +9,8 @@ import { AboutSection } from './components/portfolio/AboutSection';
 import { ProjectsSection } from './components/portfolio/ProjectsSection';
 import { SkillsSection } from './components/portfolio/SkillsSection';
 import { ContactSection } from './components/portfolio/ContactSection';
+import { HighlightsSection } from './components/portfolio/HighlightsSection';
+import { NCompassSection } from './components/portfolio/NCompassSection';
 
 export default function App() {
   const activeSection = useActiveSection();
@@ -212,6 +214,8 @@ export default function App() {
       <main style={{ paddingTop: '74px' }}>
         <QuoteSection />
         <AboutSection />
+        <HighlightsSection />
+        <NCompassSection />
         <ProjectsSection />
         <SkillsSection />
         <ContactSection />

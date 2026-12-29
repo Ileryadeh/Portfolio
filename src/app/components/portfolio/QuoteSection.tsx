@@ -15,10 +15,11 @@ export function QuoteSection() {
         <BotanicalCorner />
       </div>
 
-      {[[18, 35], [82, 12], [52, 88], [90, 72], [10, 68], [70, 20]].map(([x, y], i) => (
+      {/* Faint leaves stay at the far edges (large screens only) so they never sit behind the text */}
+      {[[5, 22], [93, 14], [4, 78], [94, 70], [7, 50], [91, 42]].map(([x, y], i) => (
         <svg
           key={i}
-          className="absolute pointer-events-none"
+          className="absolute pointer-events-none hidden lg:block"
           style={{ left: `${x}%`, top: `${y}%`, opacity: 0.07, transform: `rotate(${i * 37}deg)` }}
           width="28"
           height="28"
@@ -28,8 +29,8 @@ export function QuoteSection() {
         </svg>
       ))}
 
-      <div className="text-center max-w-3xl mx-auto px-8 relative z-10">
-        <div className="flex items-center gap-5 justify-center mb-14">
+      <div className="text-center max-w-5xl mx-auto px-6 md:px-8 py-16 relative z-10">
+        <div className="flex items-center gap-5 justify-center mb-10 md:mb-12">
           <div className="h-px w-16 bg-primary opacity-30" />
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
             <path d="M11 2 Q15 7 13 12 Q11 17 8 15 Q5 13 8 8 Q10 4 11 2Z" fill="#4a6741" opacity="0.6" />
@@ -38,43 +39,59 @@ export function QuoteSection() {
           <div className="h-px w-16 bg-primary opacity-30" />
         </div>
 
-        <h1 className="text-4xl md:text-[3.5rem] text-foreground mb-6" style={{ fontFamily: DISPLAY, lineHeight: 1.2 }}>
-          Project Manager with a software development background.
-        </h1>
+        <div className="relative">
+          {/* Soft clearing in the page colour: floating butterflies pass behind it instead of over the words */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 rounded-[48px]"
+            style={{ background: '#f7f3ec', boxShadow: '0 0 40px 32px #f7f3ec' }}
+          />
 
-        <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto mb-10" style={{ fontFamily: BODY }}>
-          I keep your developers on track, your costs visible, and your project moving.
-        </p>
+          <div className="relative flex flex-col items-center">
+            {/* Two lines on desktop, breaking after "with a"; wraps naturally on smaller screens */}
+            <h1 className="text-4xl md:text-[3.25rem] text-foreground" style={{ fontFamily: DISPLAY, lineHeight: 1.2 }}>
+              <span className="lg:block lg:whitespace-nowrap">Project Manager with a</span>{' '}
+              <span className="lg:block lg:whitespace-nowrap">software development background.</span>
+            </h1>
 
-        <button
-          onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-          className="inline-flex items-center gap-2 transition-all duration-300 hover:opacity-90 active:scale-95"
-          style={{
-            padding: '12px 28px',
-            background: '#c4725a',
-            border: 'none',
-            borderRadius: '9999px',
-            fontFamily: BODY,
-            fontSize: '15px',
-            fontWeight: 600,
-            color: '#f7f3ec',
-            letterSpacing: '0.01em',
-          }}
-        >
-          Message me about your project
-        </button>
+            <p
+              className="mt-6 text-base md:text-lg text-muted-foreground max-w-[625px]"
+              style={{ fontFamily: BODY, lineHeight: 1.6, textWrap: 'balance' }}
+            >
+              I keep your developers on track, your costs visible, and your project moving, backed by hands-on experience in UI/UX design, programming and AI.
+            </p>
 
-        <blockquote className="mt-14">
-          <p className="text-lg md:text-xl text-muted-foreground mb-2" style={{ fontFamily: DISPLAY, fontStyle: 'italic', lineHeight: 1.4 }}>
-            "If it's beyond your calculations, let the wind decide."
-          </p>
-          <footer className="text-xs tracking-widest uppercase text-muted-foreground" style={{ fontFamily: MONO }}>
-            — On uncertainty &amp; growth
-          </footer>
-        </blockquote>
+            <button
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              className="mt-8 inline-flex items-center gap-2 transition-all duration-300 hover:opacity-90 active:scale-95"
+              style={{
+                padding: '12px 28px',
+                background: '#c4725a',
+                border: 'none',
+                borderRadius: '9999px',
+                fontFamily: BODY,
+                fontSize: '15px',
+                fontWeight: 600,
+                color: '#f7f3ec',
+                letterSpacing: '0.01em',
+              }}
+            >
+              Message me about your project
+            </button>
 
-        <div className="mt-16 flex flex-col items-center gap-2 text-muted-foreground opacity-50">
-          <span className="text-xs tracking-wider uppercase" style={{ fontFamily: "'DM Mono', monospace" }}>Scroll</span>
+            <blockquote className="mt-12">
+              <p className="text-sm md:text-base text-muted-foreground mb-1.5" style={{ fontFamily: DISPLAY, fontStyle: 'italic', lineHeight: 1.4 }}>
+                "If it's beyond your calculations, let the wind decide."
+              </p>
+              <footer className="tracking-widest uppercase text-muted-foreground" style={{ fontFamily: MONO, fontSize: 10 }}>
+                — On uncertainty &amp; growth
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-2 text-muted-foreground opacity-50">
+          <span className="text-xs tracking-wider uppercase" style={{ fontFamily: MONO }}>Scroll</span>
           <div className="w-px h-10" style={{ background: 'linear-gradient(to bottom, #6b6245, transparent)' }} />
         </div>
       </div>

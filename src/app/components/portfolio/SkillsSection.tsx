@@ -1,40 +1,37 @@
-import { pmSkills, pmToolsNote, toolSkills, aiSkills, devSkills, MONO } from '../../../constants';
+import type { CSSProperties } from 'react';
+import { skillShelves, MONO } from '../../../constants';
 import { Pot } from './Pot';
 
-type SkillGroup = {
-  label: string;
-  names: string[];
-  note?: string;
-};
-
 type ShelfProps = {
-  groups: SkillGroup[];
+  label: string;
+  note: string;
+  names: string[];
   first?: boolean;
 };
 
-function Shelf({ groups, first = false }: ShelfProps) {
-  const shelfHasNote = groups.some((g) => g.note);
+const POT_W = 76;
+const POT_GAP = 16;
+
+function Shelf({ label, note, names, first = false }: ShelfProps) {
+  // On phones, cap the row width so pots wrap into balanced rows (4 → 2+2, 5 → 3+2)
+  const perRow = names.length <= 4 ? 2 : 3;
+  const phoneRowWidth = perRow * POT_W + (perRow - 1) * POT_GAP;
 
   return (
     <>
-      <div className={`${first ? 'pt-11' : 'pt-9'} px-12 md:px-16 flex flex-wrap justify-center items-start gap-x-10 gap-y-8`}>
-        {groups.map(({ label, names, note }) => (
-          <div key={label}>
-            <p className={`text-center text-xs tracking-widest uppercase text-muted-foreground ${note ? 'mb-1.5' : shelfHasNote ? 'mb-5 md:mb-1.5' : 'mb-5'}`} style={{ fontFamily: MONO }}>
-              {label}
-            </p>
-            {note ? (
-              <p className="text-center text-muted-foreground mb-5 md:whitespace-nowrap" style={{ fontFamily: MONO, fontSize: 11, lineHeight: 1.5 }}>
-                {note}
-              </p>
-            ) : shelfHasNote && (
-              <p aria-hidden="true" className="hidden md:block mb-5" style={{ fontSize: 11, lineHeight: 1.5 }}>&nbsp;</p>
-            )}
-            <div className="flex justify-center gap-3 md:gap-5 flex-wrap">
-              {names.map((name) => <Pot key={name} name={name} />)}
-            </div>
-          </div>
-        ))}
+      <div className={`${first ? 'pt-9' : 'pt-7'} px-12 md:px-16 text-center`}>
+        <p className="text-xs tracking-widest uppercase text-muted-foreground mb-1" style={{ fontFamily: MONO }}>
+          {label}
+        </p>
+        <p className="text-muted-foreground mx-auto max-w-xl mb-4" style={{ fontFamily: MONO, fontSize: 11, lineHeight: 1.5 }}>
+          {note}
+        </p>
+        <div
+          className="mx-auto flex flex-wrap justify-center items-start max-w-[var(--phone-row)] sm:max-w-none"
+          style={{ columnGap: POT_GAP, rowGap: 12, '--phone-row': `${phoneRowWidth}px` } as CSSProperties}
+        >
+          {names.map((name) => <Pot key={name} name={name} />)}
+        </div>
       </div>
 
       <div style={{ margin: '10px 20px 0', height: 15, background: 'linear-gradient(180deg, #d4a848 0%, #b88828 40%, #9a7020 70%, #8b6220 100%)', borderRadius: '4px 4px 3px 3px', boxShadow: '0 5px 14px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.22)' }}>
@@ -47,7 +44,7 @@ function Shelf({ groups, first = false }: ShelfProps) {
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="py-28">
+    <section id="skills" className="py-28 relative bg-background" style={{ zIndex: 2 }}>
       <div className="max-w-5xl mx-auto px-4 md:px-8">
         <div className="text-center mb-14">
           <p className="text-xs tracking-widest uppercase text-accent mb-3" style={{ fontFamily: MONO }}>The Toolshed</p>
@@ -77,19 +74,9 @@ export function SkillsSection() {
             ))}
           </svg>
 
-          <Shelf
-            first
-            groups={[
-              { label: 'Project Management', names: pmSkills, note: pmToolsNote },
-              { label: 'Tools', names: toolSkills },
-            ]}
-          />
-          <Shelf
-            groups={[
-              { label: 'AI', names: aiSkills },
-              { label: 'Development', names: devSkills },
-            ]}
-          />
+          {skillShelves.map((shelf, i) => (
+            <Shelf key={shelf.label} {...shelf} first={i === 0} />
+          ))}
 
           <div style={{ padding: '16px 64px 0', display: 'flex', justifyContent: 'space-around' }}>
             {[...Array(16)].map((_, i) => (
